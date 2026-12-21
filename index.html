@@ -2873,6 +2873,9 @@ window.google.script = {
     function toggleExecSidebar() {
       document.body.classList.toggle('sidebar-collapsed');
       localStorage.setItem('aqua_sidebar_collapsed', document.body.classList.contains('sidebar-collapsed') ? '1' : '0');
+      setTimeout(() => {
+        Object.values(charts).forEach(ch => { if (ch && typeof ch.resize === 'function') ch.resize(); });
+      }, 240);
     }
 
     function toggleInfoAkuaMenu() {
@@ -3045,6 +3048,13 @@ window.google.script = {
       }
 
       // Logik khusus mengikut tab
+      if(tabId === 'tab-dashboard') {
+        if (storedRecords && storedRecords.length > 0) {
+          setTimeout(() => applyFilters(), 80);
+        } else if (currentUser && currentUser.email) {
+          loadDashboardData();
+        }
+      }
       if(tabId === 'tab-form') { showAddForm(); switchFormView('record'); }
       if(tabId === 'tab-speks') closeSpeksForm();
       if(tabId === 'tab-disease') renderDiseases(diseaseDB);
@@ -3495,20 +3505,23 @@ window.google.script = {
             document.getElementById('reset-token-field').value = serverData.resetToken;
           }
         } else if (savedUser) {
-          // PEMBAIKAN: Jika ada sesi tersimpan, kembalikan ke dalam aplikasi secara automatik
           currentUser = JSON.parse(savedUser);
 
-          document.getElementById('userDisplay').innerHTML = `
-            <span style="color:#1e3a8a;" id="txt-welcome">${translations[savedLang]['welcome']}</span> 
-            <span style="color:#2563eb; text-decoration-thickness:3px;">${currentUser.name}</span>
-          `;
+          document.getElementById('userDisplay').innerHTML = `${translations[savedLang]['welcome']}, ${currentUser.name}`;
           const locationText = `Lokasi Ladang di ${currentUser.district || 'Daerah'}, ${currentUser.state || 'Negeri'}`;
           document.getElementById('locationDisplay').innerText = locationText;
 
           nav('page-main-app');
-          switchTab('tab-dashboard'); 
-          loadDashboardData();
-          loadAlarms();
+          document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+          const dashTab = document.getElementById('tab-dashboard');
+          if (dashTab) dashTab.style.display = 'block';
+          const dashBtn = document.getElementById('btn-tab-dashboard');
+          if (dashBtn) dashBtn.classList.add('active');
+
+          setTimeout(() => {
+            loadDashboardData();
+            loadAlarms();
+          }, 120);
         } else {
           // Jika tiada sesi tersimpan, barulah paparkan halaman log masuk
           nav('page-login');
