@@ -3026,14 +3026,15 @@ window.google.script = {
     }
 
     function switchTab(tabId) {
-      // 1. Sembunyikan SEMUA tab tanpa pengecualian
       document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
-      
-      // 2. Buang status aktif dari semua butang navigasi
       document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.bnav-btn').forEach(el => el.classList.remove('active'));
 
-      // 3. Paparkan hanya 1 tab sasaran
+      const aiTipsBox = document.getElementById('ai-tips-container');
+      if (aiTipsBox) {
+        aiTipsBox.style.display = (tabId === 'tab-dashboard') ? 'block' : 'none';
+      }
+
       const targetTab = document.getElementById(tabId);
       if(targetTab) targetTab.style.display = 'block';
 
@@ -3513,6 +3514,8 @@ window.google.script = {
 
           nav('page-main-app');
           document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+          const aiTipsBox = document.getElementById('ai-tips-container');
+          if (aiTipsBox) aiTipsBox.style.display = 'block';
           const dashTab = document.getElementById('tab-dashboard');
           if (dashTab) dashTab.style.display = 'block';
           const dashBtn = document.getElementById('btn-tab-dashboard');
