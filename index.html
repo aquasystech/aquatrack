@@ -304,6 +304,33 @@
       .stats-row { grid-template-columns: 1fr; gap: 10px; }
       .input-row-equal { flex-direction: column !important; }
     }
+
+    /* === EXECUTIVE INNER-TAB UPGRADE === */
+    .exec-page-header {
+      background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-main) 100%);
+      color: #ffffff; padding: 14px 18px; border-radius: 6px;
+      border-left: 4px solid var(--accent-gold); margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      box-shadow: 0 2px 6px rgba(4, 13, 26, 0.15);
+    }
+    .exec-page-header h2, .exec-page-header h3 {
+      margin: 0 !important; padding: 0 !important; border: none !important;
+      color: #ffffff !important; font-size: 1rem !important; font-weight: 700 !important;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .exec-page-header p { margin: 2px 0 0; font-size: 0.76rem; color: #94a3b8; }
+
+    .exec-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 768px) { .exec-grid-2 { grid-template-columns: 1fr; } }
+
+    .exec-subtab-bar {
+      display: inline-flex; background: rgba(255, 255, 255, 0.08); padding: 4px; border-radius: 6px;
+      gap: 4px; border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .exec-subtab-bar button {
+      border-radius: 4px !important; padding: 6px 14px !important; font-size: 0.78rem !important;
+      box-shadow: none !important; flex: initial !important;
+    }
   </style>
 </head>
 <body>
@@ -640,11 +667,13 @@
           </div>
 
       <div id="tab-calculator" class="tab-content" style="display:none;">
+        <div class="exec-page-header">
+          <div>
+            <h2><i class="fa-solid fa-calculator" style="color:#eab308;"></i> <span data-i18n="calc_main_title">Kalkulator Pintar Akuakultur</span></h2>
+            <p>Simulasi kepadatan benih, keperluan pelet, titik pulang modal (break-even), dan tarikh tuaian</p>
+          </div>
+        </div>
         <div class="card">
-            <h2 style="text-align:center;">
-                <i class="fa-solid fa-calculator"></i> 
-                <span data-i18n="calc_main_title">Kalkulator Pintar Akuakultur</span>
-            </h2>
             
             <div style="background-color: #f0f9ff; border-left: 4px solid #3b82f6; padding: 15px; margin-bottom: 20px; font-size: 0.9rem; color: #1e3a8a;">
                 <strong>Panduan:</strong> Sila pilih spesies dahulu kerana had kepadatan (density) berbeza mengikut jenis ternakan.
@@ -856,9 +885,13 @@
       </div>
 
       <div id="tab-knowledge" class="tab-content" style="display:none;">
-    <button type="button" class="btn-back-menu" onclick="switchTab('tab-dashboard')">
-      <i class="fa-solid fa-arrow-left"></i> Kembali ke Data Saya
-    </button>
+        <div class="exec-page-header">
+          <div>
+            <h2><i class="fa-solid fa-book-open" style="color:#eab308;"></i> Kaedah Ternakan &amp; Perpustakaan i-Extension</h2>
+            <p>Panduan teknikal ternakan Keli, Tilapia, Patin serta koleksi penerbitan digital rasmi DOF</p>
+          </div>
+          <button type="button" class="btn-back-menu" style="margin:0;" onclick="switchTab('tab-dashboard')"><i class="fa-solid fa-arrow-left"></i> Data Saya</button>
+        </div>
     <div id="info-landing-menu">
         <div class="card" style="background:none; box-shadow:none; border:none; padding:0;">            
             <div class="info-menu-container">
@@ -1556,13 +1589,15 @@
 </div>
 
       <div id="tab-speks" class="tab-content" style="display:none;">
-    
-    <div id="menu-permohonan-list">
-        <div class="card">
-            <h2 style="color:var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom:12px; margin-bottom: 6px;">
-                <i class="fa-solid fa-folder-open"></i> Senarai Borang Permohonan
-            </h2>
-            <p style="color:#64748b; font-size:0.82rem; margin-bottom:16px; margin-top:0;">Sila pilih jenis permohonan yang ingin dilakukan. Borang yang aktif boleh diisi dalam talian.</p>
+        <div class="exec-page-header">
+          <div>
+            <h2><i class="fa-solid fa-file-signature" style="color:#eab308;"></i> Portal Permohonan &amp; Bantuan Jabatan</h2>
+            <p>Akses borang rasmi skim bantuan SPeKS/TSAPP, lesen premis, dan pematuhan akuakultur</p>
+          </div>
+        </div>
+        <div id="menu-permohonan-list">
+          <div class="card">
+            <p style="color:#475569; font-size:0.82rem; margin-top:0; margin-bottom:14px;">Sila pilih jenis permohonan yang ingin dilakukan. Borang yang aktif boleh terus diisi secara dalam talian.</p>
 
             <div class="form-list-grid">
 
@@ -1705,15 +1740,15 @@
 </div>
 
       <div id="tab-guide" class="tab-content" style="display:none;">
-        <button type="button" class="btn-back-menu" onclick="switchTab('tab-dashboard')">
-          <i class="fa-solid fa-arrow-left"></i> Kembali ke Data Saya
-        </button>
-  <div class="card">
-    <div class="article-content">
-      
-      <h2 style="text-align:center; color:var(--primary); border-bottom: 2px solid #eee; padding-bottom:15px;">
-        <i class="fa-solid fa-book-open-reader"></i> MANUAL PENGGUNA AQUATRACK
-      </h2>
+        <div class="exec-page-header">
+          <div>
+            <h2><i class="fa-solid fa-circle-question" style="color:#eab308;"></i> Manual Pengguna AquaTrack</h2>
+            <p>Panduan langkah demi langkah penggunaan sistem untuk penternak akuakultur</p>
+          </div>
+          <button type="button" class="btn-back-menu" style="margin:0;" onclick="switchTab('tab-dashboard')"><i class="fa-solid fa-arrow-left"></i> Data Saya</button>
+        </div>
+        <div class="card">
+          <div class="article-content">
 
 <div class="article-section">
   <h4 style="color:var(--primary);"><i class="fa-solid fa-circle-info"></i> 1. Pengenalan</h4>
@@ -1843,11 +1878,14 @@
 </div>
 
       <div id="tab-supplier" class="tab-content" style="display:none;">
-        <button type="button" class="btn-back-menu" onclick="switchTab('tab-dashboard')">
-          <i class="fa-solid fa-arrow-left"></i> Kembali ke Data Saya
-        </button>
+        <div class="exec-page-header">
+          <div>
+            <h2><i class="fa-solid fa-truck-field" style="color:#eab308;"></i> <span data-i18n="dir_title">Direktori Industri dan Pemasaran</span></h2>
+            <p>Rangkaian pembekal input (benih &amp; pelet), pemborong hasil, dan Pusat CCDC LKIM</p>
+          </div>
+          <button type="button" class="btn-back-menu" style="margin:0;" onclick="switchTab('tab-dashboard')"><i class="fa-solid fa-arrow-left"></i> Data Saya</button>
+        </div>
         <div class="card">
-            <h2 style="text-align:center; margin-bottom:15px; color:#1e3a8a;" data-i18n="dir_title">Direktori Industri dan Pemasaran</h2>
             
             <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #1e3a8a; padding: 15px; border-radius: 6px; margin-bottom: 25px; font-size: 0.9rem; color: #475569; line-height: 1.6; text-align: justify;">
                 <strong>Objektif Direktori:</strong> Tab ini diwujudkan untuk memberi kemudahan kepada penternak mendapatkan akses terus kepada rantaian bekalan yang lengkap—bermula daripada sumber input berkualiti (benih dan pelet) sehinggalah ke saluran pemasaran yang sah melalui jaringan Pusat Pengumpulan dan Pengedaran Ikan (CCDC). Inisiatif ini bertujuan memperkasakan ekosistem perniagaan anda dengan maklumat yang tepat, telus, dan mudah dicapai.
@@ -2014,27 +2052,30 @@
       </div>
 
       <div id="tab-dashboard" class="tab-content" style="display:none;">
+        <div class="exec-page-header">
+          <div>
+            <h2><i class="fa-solid fa-chart-line" style="color:#eab308;"></i> Papan Pemuka Prestasi &amp; Analisis Ternakan</h2>
+            <p>Rumusan pengeluaran hasil, penggunaan pelet (FCR), dan kemasukan benih mengikut pusingan</p>
+          </div>
+          <button onclick="downloadAllExcel()" class="btn-export-main" style="width:auto; padding:8px 16px;">
+            <i class="fa-solid fa-file-excel"></i> Eksport Excel (.xlsx)
+          </button>
+        </div>
 
-        <div class="card" style="padding:16px; background:#fff; border:1px solid #e2e8f0; margin-bottom:12px;">
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <div style="flex:1; min-width:130px;">
-                    <label style="font-size:0.75rem; font-weight:700; margin-bottom:4px; color:#64748b;">PILIH TAHUN</label>
-                    <select id="filterYear" onchange="applyFilters()" style="margin:0; padding:10px; font-size:0.88rem;">
+        <div class="card" style="padding:14px 16px; margin-bottom:16px;">
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                <div style="flex:1; min-width:140px;">
+                    <label style="font-size:0.72rem; font-weight:700; text-transform:uppercase;"><i class="fa-solid fa-calendar-days mr-1"></i> Tapis Tahun</label>
+                    <select id="filterYear" onchange="applyFilters()" style="margin:0;">
                         <option value="all" selected>Semua Tahun</option>
                     </select>
                 </div>
-                <div style="flex:1; min-width:130px;">
-                    <label style="font-size:0.75rem; font-weight:700; margin-bottom:4px; color:#64748b;">PILIH SPESIES</label>
-                    <select id="filterSpecies" onchange="applyFilters()" style="margin:0; padding:10px; font-size:0.88rem;">
+                <div style="flex:1; min-width:140px;">
+                    <label style="font-size:0.72rem; font-weight:700; text-transform:uppercase;"><i class="fa-solid fa-fish mr-1"></i> Tapis Spesies</label>
+                    <select id="filterSpecies" onchange="applyFilters()" style="margin:0;">
                         <option value="all" selected>Semua Spesies</option>
                     </select>
                 </div>
-            </div>
-            
-            <div style="margin-top:12px;">
-              <button onclick="downloadAllExcel()" class="btn-export-main" style="padding:10px; font-size:0.85rem;">
-                  <i class="fa-solid fa-file-excel"></i> Muat Turun Data Excel (.xlsx)
-              </button>
             </div>
         </div>
 
@@ -2143,18 +2184,22 @@
     </div>
 
       <div id="tab-form" class="tab-content" style="display:none;">
-        
-        <!-- TAMBAH BAHAGIAN INI -->
-        <div style="display:flex; gap:8px; margin-bottom:14px;">
-          <button type="button" onclick="switchFormView('record')" id="btn-sub-record" class="btn" style="border-radius:10px; padding:10px; font-size:0.85rem;">
-            <i class="fa-solid fa-pen"></i> Rekod Ladang
-          </button>
-          <button type="button" onclick="switchFormView('alarm')" id="btn-sub-alarm" class="btn-secondary" style="border-radius:10px; padding:10px; font-size:0.85rem;">
-            <i class="fa-solid fa-bell"></i> Tetapan Alarm
-          </button>
+        <div class="exec-page-header">
+          <div>
+            <h2><i class="fa-solid fa-pen-to-square" style="color:#eab308;"></i> Logbook Transaksi &amp; Peringatan Operasi</h2>
+            <p>Catat aktiviti harian kolam dan jadualkan notifikasi automatik ke Telegram</p>
+          </div>
+          <div class="exec-subtab-bar">
+            <button type="button" onclick="switchFormView('record')" id="btn-sub-record" class="btn">
+              <i class="fa-solid fa-pen mr-1"></i> Rekod Ladang
+            </button>
+            <button type="button" onclick="switchFormView('alarm')" id="btn-sub-alarm" class="btn-secondary">
+              <i class="fa-solid fa-bell mr-1"></i> Tetapan Alarm
+            </button>
+          </div>
         </div>
         
-        <div id="subview-record"> <!-- Pembalut Kad Rekod -->
+        <div id="subview-record" class="exec-grid-2">
         <div class="card">
           <h3 id="formTitle" data-i18n="form_title">Tambah Rekod Baru</h3>
             
@@ -2295,14 +2340,14 @@
         </div>
       </div>
     <div id="tab-disease" class="tab-content" style="display:none;">
-      <button type="button" class="btn-back-menu" onclick="switchTab('tab-dashboard')">
-        <i class="fa-solid fa-arrow-left"></i> Kembali ke Data Saya
-      </button>
-  <div class="card">
-    <h2 style="text-align:center; color:var(--primary); margin-bottom:10px;">
-        <i class="fa-solid fa-book-medical"></i> 
-        <span data-i18n="disease_enc">Ensiklopedia Penyakit Ikan</span>
-    </h2>
+      <div class="exec-page-header">
+        <div>
+          <h2><i class="fa-solid fa-book-medical" style="color:#eab308;"></i> <span data-i18n="disease_enc">Ensiklopedia Penyakit Ikan &amp; Udang</span></h2>
+          <p>Panduan diagnosis simptom klinikal, kaedah rawatan, dan protokol biosekuriti kolam</p>
+        </div>
+        <button type="button" class="btn-back-menu" style="margin:0;" onclick="switchTab('tab-dashboard')"><i class="fa-solid fa-arrow-left"></i> Data Saya</button>
+      </div>
+      <div class="card">
     <p style="text-align:center; color:#64748b; font-size:0.9rem; margin-bottom:25px;">
         Panduan rujukan lengkap untuk mengenalpasti penyakit, cara merawat dan langkah pencegahan.
     </p>
@@ -3041,12 +3086,6 @@ window.google.script = {
       // 4. Aktifkan terus butang menu yang diklik di sidebar
       const topBtn = document.getElementById('btn-' + tabId);
       if(topBtn) topBtn.classList.add('active');
-
-      const bnavBtn = document.getElementById('bnav-' + activeNavId);
-      if(bnavBtn) {
-        bnavBtn.classList.add('active');
-        bnavBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      }
 
       // Logik khusus mengikut tab
       if(tabId === 'tab-dashboard') {
