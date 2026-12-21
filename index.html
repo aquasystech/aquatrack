@@ -115,32 +115,24 @@
 
     #sidebarParticleCanvas { position: absolute; top: 0; left: 0; width: 100% !important; height: 100% !important; pointer-events: none; z-index: 1; display: block; }
     .exec-sidebar-footer { background-color: rgba(4, 13, 26, 0.92); padding: 10px 12px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; flex-direction: column; gap: 8px; }
-    .exec-footer-icon-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .exec-footer-icon-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
     .exec-icon-btn {
-      height: 36px; border-radius: 5px; border: 1px solid rgba(255, 255, 255, 0.14);
+      position: relative; height: 36px; border-radius: 5px; border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.06); color: #e2e8f0;
       display: flex; align-items: center; justify-content: center;
-      font-size: 0.95rem; cursor: pointer; transition: 0.15s;
+      font-size: 0.95rem; cursor: pointer; transition: 0.15s; overflow: hidden;
     }
     .exec-icon-btn:hover { background: rgba(255, 255, 255, 0.18); color: #ffffff; transform: translateY(-1px); }
     .exec-icon-btn.btn-tg:hover { background: #0088cc; border-color: #0088cc; color: #ffffff; }
     .exec-icon-btn.btn-out { color: #fca5a5; border-color: rgba(239, 68, 68, 0.3); }
     .exec-icon-btn.btn-out:hover { background: #dc2626; border-color: #dc2626; color: #ffffff; }
-
-    .exec-lang-compact {
-      position: relative; height: 34px; border-radius: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06);
-      display: flex; align-items: center; padding: 0 10px; gap: 8px;
+    .exec-icon-btn select {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0; cursor: pointer; margin: 0; padding: 0;
     }
-    .exec-lang-compact select {
-      background: transparent; color: #ffffff; border: none; outline: none;
-      font-size: 0.78rem; font-weight: 600; width: 100%; cursor: pointer; padding: 0; margin: 0;
-    }
-    .exec-lang-compact select option { background: #07162b; color: #ffffff; }
+    .exec-icon-btn select option { background: #07162b; color: #ffffff; }
 
     body.sidebar-collapsed .exec-footer-icon-row { grid-template-columns: 1fr; }
-    body.sidebar-collapsed .exec-lang-compact { padding: 0; justify-content: center; }
-    body.sidebar-collapsed .exec-lang-compact select { display: none; }
 
     .exec-main-content { flex: 1; margin-left: var(--sidebar-width); display: flex; flex-direction: column; min-width: 0; background-color: var(--bg-canvas); transition: margin-left 0.22s ease; }
     .exec-mobile-bar { display: none; background-color: var(--navy-dark); color: #ffffff; padding: 10px 14px; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1020; border-bottom: 2px solid var(--accent-gold); }
@@ -547,29 +539,40 @@
             <i class="fa-solid fa-chart-pie"></i> <span class="nav-text-label" data-i18n="nav_dashboard">Data Saya</span>
           </button>
           <button class="tab-btn" onclick="switchTab('tab-form'); closeMobileSidebar();" id="btn-tab-form">
-            <i class="fa-solid fa-pen-to-square"></i> <span class="nav-text-label" data-i18n="nav_record">Rekod &amp; Alarm</span>
+            <i class="fa-solid fa-pen-to-square"></i> <span class="nav-text-label" data-i18n="nav_record">Rekod Baru</span>
           </button>
           <button class="tab-btn" onclick="switchTab('tab-speks'); closeMobileSidebar();" id="btn-tab-speks">
             <i class="fa-solid fa-file-signature"></i> <span class="nav-text-label" data-i18n="nav_speks">Permohonan</span>
           </button>
           <button class="tab-btn" onclick="switchTab('tab-calculator'); closeMobileSidebar();" id="btn-tab-calculator">
-            <i class="fa-solid fa-calculator"></i> <span class="nav-text-label" data-i18n="nav_calc">Kalkulator</span>
+            <i class="fa-solid fa-calculator"></i> <span class="nav-text-label" data-i18n="nav_calc">Kalkulator Pintar</span>
           </button>
-          <button class="tab-btn" onclick="switchTab('tab-hub'); closeMobileSidebar();" id="btn-tab-hub">
-            <i class="fa-solid fa-book-bookmark"></i> <span class="nav-text-label" data-i18n="nav_info">Hab Rujukan</span>
+
+          <div class="exec-nav-label" style="margin-top:6px; border-top:1px solid rgba(255,255,255,0.08); padding-top:10px;">Rujukan &amp; Panduan</div>
+          <button class="tab-btn" onclick="switchTab('tab-disease'); closeMobileSidebar();" id="btn-tab-disease">
+            <i class="fa-solid fa-book-medical"></i> <span class="nav-text-label" data-i18n="nav_disease">Penyakit Ternakan</span>
+          </button>
+          <button class="tab-btn" onclick="switchTab('tab-knowledge'); closeMobileSidebar();" id="btn-tab-knowledge">
+            <i class="fa-solid fa-book-open"></i> <span class="nav-text-label" data-i18n="nav_info">Kaedah &amp; i-Extension</span>
+          </button>
+          <button class="tab-btn" onclick="switchTab('tab-supplier'); closeMobileSidebar();" id="btn-tab-supplier">
+            <i class="fa-solid fa-truck-field"></i> <span class="nav-text-label" data-i18n="nav_supplier">Direktori Industri</span>
+          </button>
+          <button class="tab-btn" onclick="switchTab('tab-guide'); closeMobileSidebar();" id="btn-tab-guide">
+            <i class="fa-solid fa-circle-question"></i> <span class="nav-text-label" data-i18n="nav_guide">Manual Aplikasi</span>
           </button>
         </nav>
 
         <div class="exec-sidebar-footer">
-          <div class="exec-lang-compact" title="Tukar Bahasa">
-            <i class="fa-solid fa-language" style="color:#38bdf8; font-size:0.9rem;"></i>
-            <select onchange="changeAppLanguage(this.value)" id="langSelect">
-              <option value="ms">Bahasa Melayu</option>
-              <option value="en">English</option>
-              <option value="zh">&#20013;&#25991;</option>
-            </select>
-          </div>
           <div class="exec-footer-icon-row">
+            <div class="exec-icon-btn" title="Tukar Bahasa (BM / EN / 中文)">
+              <i class="fa-solid fa-language" style="color:#eab308;"></i>
+              <select onchange="changeAppLanguage(this.value)" id="langSelect" aria-label="Tukar Bahasa">
+                <option value="ms">Bahasa Melayu</option>
+                <option value="en">English</option>
+                <option value="zh">&#20013;&#25991;</option>
+              </select>
+            </div>
             <button type="button" class="exec-icon-btn btn-tg" onclick="connectTelegram()" title="Notifikasi Telegram">
               <i class="fa-brands fa-telegram" style="color:#38bdf8;"></i>
             </button>
@@ -831,9 +834,9 @@
       </div>
 
       <div id="tab-knowledge" class="tab-content" style="display:none;">
-    <button type="button" class="btn-back-menu" onclick="switchTab('tab-hub')">
-  <i class="fa-solid fa-arrow-left"></i> Kembali ke Hab Rujukan
-</button>
+    <button type="button" class="btn-back-menu" onclick="switchTab('tab-dashboard')">
+      <i class="fa-solid fa-arrow-left"></i> Kembali ke Data Saya
+    </button>
     <div id="info-landing-menu">
         <div class="card" style="background:none; box-shadow:none; border:none; padding:0;">            
             <div class="info-menu-container">
@@ -1680,9 +1683,9 @@
 </div>
 
       <div id="tab-guide" class="tab-content" style="display:none;">
-        <button type="button" class="btn-back-menu" onclick="switchTab('tab-hub')">
-  <i class="fa-solid fa-arrow-left"></i> Kembali ke Hab Rujukan
-</button>
+        <button type="button" class="btn-back-menu" onclick="switchTab('tab-dashboard')">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Data Saya
+        </button>
   <div class="card">
     <div class="article-content">
       
@@ -1818,9 +1821,9 @@
 </div>
 
       <div id="tab-supplier" class="tab-content" style="display:none;">
-        <button type="button" class="btn-back-menu" onclick="switchTab('tab-hub')">
-  <i class="fa-solid fa-arrow-left"></i> Kembali ke Hab Rujukan
-</button>
+        <button type="button" class="btn-back-menu" onclick="switchTab('tab-dashboard')">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Data Saya
+        </button>
         <div class="card">
             <h2 style="text-align:center; margin-bottom:15px; color:#1e3a8a;" data-i18n="dir_title">Direktori Industri dan Pemasaran</h2>
             
@@ -2270,9 +2273,9 @@
         </div>
       </div>
     <div id="tab-disease" class="tab-content" style="display:none;">
-      <button type="button" class="btn-back-menu" onclick="switchTab('tab-hub')">
-  <i class="fa-solid fa-arrow-left"></i> Kembali ke Hab Rujukan
-</button>
+      <button type="button" class="btn-back-menu" onclick="switchTab('tab-dashboard')">
+        <i class="fa-solid fa-arrow-left"></i> Kembali ke Data Saya
+      </button>
   <div class="card">
     <h2 style="text-align:center; color:var(--primary); margin-bottom:10px;">
         <i class="fa-solid fa-book-medical"></i> 
@@ -2998,13 +3001,8 @@ window.google.script = {
       const targetTab = document.getElementById(tabId);
       if(targetTab) targetTab.style.display = 'block';
 
-      // 4. Tentukan butang menu yang patut diaktifkan
-      let activeNavId = tabId;
-      if(['tab-hub', 'tab-disease', 'tab-knowledge', 'tab-supplier', 'tab-guide'].includes(tabId)) {
-        activeNavId = 'tab-hub';
-      }
-
-      const topBtn = document.getElementById('btn-' + activeNavId);
+      // 4. Aktifkan terus butang menu yang diklik di sidebar
+      const topBtn = document.getElementById('btn-' + tabId);
       if(topBtn) topBtn.classList.add('active');
 
       const bnavBtn = document.getElementById('bnav-' + activeNavId);
