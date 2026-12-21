@@ -113,6 +113,16 @@
     .tab-btn.active { background-color: rgba(255, 255, 255, 0.1) !important; color: #ffffff !important; font-weight: 700; border-left: 3px solid var(--accent-gold) !important; }
     .tab-btn.active i { color: var(--accent-gold) !important; }
 
+    /* === SUBMENU BOLEH LIPAT (INFO AKUA ACCORDION) === */
+    .exec-submenu-group { border-top: 1px solid rgba(255, 255, 255, 0.08); margin-top: 4px; padding-top: 4px; }
+    .exec-submenu-toggle { justify-content: space-between; }
+    .exec-submenu-toggle .chevron-icon { transition: transform 0.22s ease; font-size: 0.72rem !important; width: auto !important; min-width: auto !important; }
+    .exec-submenu-toggle.open .chevron-icon { transform: rotate(180deg); color: var(--accent-gold) !important; }
+    .exec-submenu-list { display: none; background-color: rgba(4, 13, 26, 0.45); padding: 4px 0; }
+    .exec-submenu-list.show { display: block; }
+    .exec-submenu-list .tab-btn { padding: 8px 14px 8px 34px; font-size: 0.79rem; }
+    body.sidebar-collapsed .exec-submenu-list, body.sidebar-collapsed .chevron-icon { display: none !important; }
+
     #sidebarParticleCanvas { position: absolute; top: 0; left: 0; width: 100% !important; height: 100% !important; pointer-events: none; z-index: 1; display: block; }
     .exec-sidebar-footer { background-color: rgba(4, 13, 26, 0.92); padding: 10px 12px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; flex-direction: column; gap: 8px; }
     .exec-footer-icon-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
@@ -548,19 +558,31 @@
             <i class="fa-solid fa-calculator"></i> <span class="nav-text-label" data-i18n="nav_calc">Kalkulator Pintar</span>
           </button>
 
-          <div class="exec-nav-label" style="margin-top:6px; border-top:1px solid rgba(255,255,255,0.08); padding-top:10px;">Rujukan &amp; Panduan</div>
-          <button class="tab-btn" onclick="switchTab('tab-disease'); closeMobileSidebar();" id="btn-tab-disease">
-            <i class="fa-solid fa-book-medical"></i> <span class="nav-text-label" data-i18n="nav_disease">Penyakit Ternakan</span>
-          </button>
-          <button class="tab-btn" onclick="switchTab('tab-knowledge'); closeMobileSidebar();" id="btn-tab-knowledge">
-            <i class="fa-solid fa-book-open"></i> <span class="nav-text-label" data-i18n="nav_info">Kaedah &amp; i-Extension</span>
-          </button>
-          <button class="tab-btn" onclick="switchTab('tab-supplier'); closeMobileSidebar();" id="btn-tab-supplier">
-            <i class="fa-solid fa-truck-field"></i> <span class="nav-text-label" data-i18n="nav_supplier">Direktori Industri</span>
-          </button>
-          <button class="tab-btn" onclick="switchTab('tab-guide'); closeMobileSidebar();" id="btn-tab-guide">
-            <i class="fa-solid fa-circle-question"></i> <span class="nav-text-label" data-i18n="nav_guide">Manual Aplikasi</span>
-          </button>
+          <!-- MENU INFO AKUA (DEFAULT HIDE, KLIK UNTUK UNHIDE) -->
+          <div class="exec-submenu-group">
+            <button type="button" class="tab-btn exec-submenu-toggle" id="btn-toggle-info-akua" onclick="toggleInfoAkuaMenu()">
+              <span style="display:flex; align-items:center; gap:12px;">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <span class="nav-text-label">Info Akua</span>
+              </span>
+              <i class="fa-solid fa-chevron-down chevron-icon"></i>
+            </button>
+
+            <div class="exec-submenu-list" id="submenu-info-akua">
+              <button class="tab-btn" onclick="switchTab('tab-disease'); closeMobileSidebar();" id="btn-tab-disease">
+                <i class="fa-solid fa-book-medical"></i> <span class="nav-text-label" data-i18n="nav_disease">Penyakit</span>
+              </button>
+              <button class="tab-btn" onclick="switchTab('tab-knowledge'); closeMobileSidebar();" id="btn-tab-knowledge">
+                <i class="fa-solid fa-book-open"></i> <span class="nav-text-label">Kaedah &amp; i-Extension</span>
+              </button>
+              <button class="tab-btn" onclick="switchTab('tab-supplier'); closeMobileSidebar();" id="btn-tab-supplier">
+                <i class="fa-solid fa-truck-field"></i> <span class="nav-text-label" data-i18n="nav_supplier">Pembekal</span>
+              </button>
+              <button class="tab-btn" onclick="switchTab('tab-guide'); closeMobileSidebar();" id="btn-tab-guide">
+                <i class="fa-solid fa-circle-question"></i> <span class="nav-text-label" data-i18n="nav_guide">Panduan</span>
+              </button>
+            </div>
+          </div>
         </nav>
 
         <div class="exec-sidebar-footer">
@@ -2851,6 +2873,17 @@ window.google.script = {
     function toggleExecSidebar() {
       document.body.classList.toggle('sidebar-collapsed');
       localStorage.setItem('aqua_sidebar_collapsed', document.body.classList.contains('sidebar-collapsed') ? '1' : '0');
+    }
+
+    function toggleInfoAkuaMenu() {
+      if (document.body.classList.contains('sidebar-collapsed')) {
+        document.body.classList.remove('sidebar-collapsed');
+        localStorage.setItem('aqua_sidebar_collapsed', '0');
+      }
+      const submenu = document.getElementById('submenu-info-akua');
+      const toggleBtn = document.getElementById('btn-toggle-info-akua');
+      if (submenu) submenu.classList.toggle('show');
+      if (toggleBtn) toggleBtn.classList.toggle('open');
     }
 
     function toggleMobileSidebar() {
