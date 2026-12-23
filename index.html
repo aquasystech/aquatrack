@@ -712,6 +712,9 @@
               <button class="tab-btn" onclick="switchTab('tab-guide'); closeMobileSidebar();" id="btn-tab-guide">
                 <i class="fa-solid fa-circle-question"></i> <span class="nav-text-label" data-i18n="nav_guide">Panduan</span>
               </button>
+              <button class="tab-btn" onclick="switchTab('tab-game'); closeMobileSidebar();" id="btn-tab-game">
+                <i class="fa-solid fa-gamepad"></i> <span class="nav-text-label">Simulasi &amp; Arked</span>
+              </button>
             </div>
           </div>
         </nav>
@@ -2474,6 +2477,153 @@
   </div>
 </div>
 
+          <!-- TAB 10: SIMULASI & ARKED AKUAKULTUR (OPTION A & B) -->
+          <div id="tab-game" class="tab-content" style="display:none;">
+            <div class="exec-page-header">
+              <div>
+                <h2><i class="fa-solid fa-gamepad" style="color:#eab308;"></i> Zon Simulasi &amp; Arked Akuakultur</h2>
+                <p>Latih kemahiran pengurusan kolam 60 saat atau uji refleks menangkap pelet &amp; mengelak ammonia</p>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <div class="exec-subtab-bar">
+                  <button type="button" id="btn-mode-tycoon" class="btn" onclick="switchGameMode('tycoon')">
+                    <i class="fa-solid fa-sliders mr-1"></i> A. Simulasi Kolam 60s
+                  </button>
+                  <button type="button" id="btn-mode-arcade" class="btn-secondary" onclick="switchGameMode('arcade')">
+                    <i class="fa-solid fa-fish mr-1"></i> B. Arked Tangkap &amp; Elak
+                  </button>
+                </div>
+                <button type="button" class="btn-back-menu" style="margin:0;" onclick="switchTab('tab-dashboard')">
+                  <i class="fa-solid fa-arrow-left"></i> Data Saya
+                </button>
+              </div>
+            </div>
+
+            <!-- MOD A: SIMULASI KOLAM PANTAS (60 SAAT) -->
+            <div id="game-panel-tycoon" class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                <div>
+                  <h3 style="margin:0; border:none; padding:0;"><i class="fa-solid fa-water text-sky-400 mr-1"></i> Simulasi Tangki Pintar (60 Saat)</h3>
+                  <small style="color:#94a3b8;">Kawal pelet, oksigen (DO), dan kualiti air untuk menuai hasil maksimum dengan FCR rendah.</small>
+                </div>
+                <div style="display:flex; gap:12px; align-items:center;">
+                  <div style="background:rgba(2,8,19,0.85); border:1px solid rgba(56,189,248,0.3); padding:6px 12px; border-radius:4px; text-align:center;">
+                    <div style="font-size:0.65rem; color:#94a3b8; font-weight:700;">MASA</div>
+                    <div id="tycoon-timer" style="font-size:1.1rem; font-weight:800; color:#eab308;">60s</div>
+                  </div>
+                  <div style="background:rgba(2,8,19,0.85); border:1px solid rgba(16,185,129,0.4); padding:6px 12px; border-radius:4px; text-align:center;">
+                    <div style="font-size:0.65rem; color:#94a3b8; font-weight:700;">KEUNTUNGAN</div>
+                    <div id="tycoon-cash" style="font-size:1.1rem; font-weight:800; color:#34d399;">RM 0</div>
+                  </div>
+                  <div style="background:rgba(2,8,19,0.85); border:1px solid rgba(234,179,8,0.35); padding:6px 12px; border-radius:4px; text-align:center;">
+                    <div style="font-size:0.65rem; color:#94a3b8; font-weight:700;">REKOD TERTINGGI</div>
+                    <div id="tycoon-best" style="font-size:1.1rem; font-weight:800; color:#fde047;">RM 0</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3 METER TELEMETRY HUD -->
+              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-bottom:12px;">
+                <div style="background:rgba(2,8,19,0.75); border:1px solid rgba(56,189,248,0.2); padding:8px 10px; border-radius:4px;">
+                  <div style="display:flex; justify-content:space-between; font-size:0.72rem; font-weight:700; margin-bottom:4px;">
+                    <span style="color:#38bdf8;"><i class="fa-solid fa-wind"></i> OKSIGEN (DO)</span>
+                    <span id="tycoon-do-txt">100%</span>
+                  </div>
+                  <div style="height:8px; background:#0f172a; border-radius:3px; overflow:hidden;">
+                    <div id="tycoon-do-bar" style="height:100%; width:100%; background:#38bdf8; transition:width 0.2s;"></div>
+                  </div>
+                </div>
+                <div style="background:rgba(2,8,19,0.75); border:1px solid rgba(56,189,248,0.2); padding:8px 10px; border-radius:4px;">
+                  <div style="display:flex; justify-content:space-between; font-size:0.72rem; font-weight:700; margin-bottom:4px;">
+                    <span style="color:#f87171;"><i class="fa-solid fa-biohazard"></i> AMMONIA</span>
+                    <span id="tycoon-nh3-txt">0%</span>
+                  </div>
+                  <div style="height:8px; background:#0f172a; border-radius:3px; overflow:hidden;">
+                    <div id="tycoon-nh3-bar" style="height:100%; width:0%; background:#10b981; transition:width 0.2s;"></div>
+                  </div>
+                </div>
+                <div style="background:rgba(2,8,19,0.75); border:1px solid rgba(56,189,248,0.2); padding:8px 10px; border-radius:4px;">
+                  <div style="display:flex; justify-content:space-between; font-size:0.72rem; font-weight:700; margin-bottom:4px;">
+                    <span style="color:#eab308;"><i class="fa-solid fa-weight-scale"></i> PURATA BERAT</span>
+                    <span id="tycoon-wt-txt">50g / 500g</span>
+                  </div>
+                  <div style="height:8px; background:#0f172a; border-radius:3px; overflow:hidden;">
+                    <div id="tycoon-wt-bar" style="height:100%; width:10%; background:#eab308; transition:width 0.2s;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- KANVAS SIMULASI KOLAM -->
+              <div style="position:relative; border:1px solid rgba(56,189,248,0.3); border-radius:4px; overflow:hidden; background:#020813;">
+                <canvas id="tycoonCanvas" style="width:100%; height:290px; display:block;"></canvas>
+                <div id="tycoon-overlay" style="position:absolute; inset:0; background:rgba(2,8,19,0.84); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center;">
+                  <i class="fa-solid fa-fish-fins" style="font-size:2.4rem; color:#eab308; margin-bottom:10px;"></i>
+                  <h4 id="tycoon-overlay-title" style="color:#ffffff; font-size:1.15rem; font-weight:800; margin:0 0 6px;">SIMULASI TANGKI PINTAR (60 SAAT)</h4>
+                  <p id="tycoon-overlay-desc" style="color:#cbd5e1; font-size:0.84rem; max-width:460px; margin:0 0 16px;">
+                    Beri pelet secukupnya supaya ikan membesar ke <b>500g</b> untuk dituai. Jangan terlebih pelet (Ammonia naik) dan hidupkan <b>Blower</b> jika Oksigen turun!
+                  </p>
+                  <button type="button" class="btn" style="flex:initial; padding:10px 26px;" onclick="startTycoonGame()">
+                    <i class="fa-solid fa-play mr-1"></i> MULA SIMULASI
+                  </button>
+                </div>
+              </div>
+
+              <!-- 4 BUTANG KAWALAN OPERASI -->
+              <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-top:12px;">
+                <button type="button" class="btn" onclick="tycoonFeed()" style="padding:10px 6px; font-size:0.78rem;">
+                  <i class="fa-solid fa-bowl-food block mb-1" style="font-size:1rem;"></i> Tabur Pelet (-RM10)
+                </button>
+                <button type="button" class="btn-secondary" onclick="tycoonAerate()" style="padding:10px 6px; font-size:0.78rem; border-color:#38bdf8; color:#38bdf8 !important;">
+                  <i class="fa-solid fa-fan block mb-1" style="font-size:1rem;"></i> Hidupkan Blower
+                </button>
+                <button type="button" class="btn-secondary" onclick="tycoonSiphon()" style="padding:10px 6px; font-size:0.78rem; border-color:#14b8a6; color:#2dd4bf !important;">
+                  <i class="fa-solid fa-faucet-drip block mb-1" style="font-size:1rem;"></i> Siphon Air (-RM15)
+                </button>
+                <button type="button" class="btn-export-main" onclick="tycoonHarvest()" style="padding:10px 6px; font-size:0.78rem; flex-direction:column; gap:2px;">
+                  <i class="fa-solid fa-sack-dollar" style="font-size:1rem;"></i> Tuai Hasil
+                </button>
+              </div>
+            </div>
+
+            <!-- MOD B: ARKED TANGKAP & ELAK (TILAPIA DASH) -->
+            <div id="game-panel-arcade" class="card" style="display:none;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                <div>
+                  <h3 style="margin:0; border:none; padding:0;"><i class="fa-solid fa-bolt text-amber-400 mr-1"></i> Arked: Tangkap Pelet &amp; Elak Ammonia</h3>
+                  <small style="color:#94a3b8;">Seret jari di skrin (telefon) atau guna kekunci <b>◀ / ▶</b> (PC) untuk mengawal ikan.</small>
+                </div>
+                <div style="display:flex; gap:12px; align-items:center;">
+                  <div style="background:rgba(2,8,19,0.85); border:1px solid rgba(239,68,68,0.4); padding:6px 12px; border-radius:4px; text-align:center;">
+                    <div style="font-size:0.65rem; color:#94a3b8; font-weight:700;">NYAWA</div>
+                    <div id="arcade-lives" style="font-size:1rem; font-weight:800; color:#f87171;">❤️❤️❤️</div>
+                  </div>
+                  <div style="background:rgba(2,8,19,0.85); border:1px solid rgba(56,189,248,0.35); padding:6px 12px; border-radius:4px; text-align:center;">
+                    <div style="font-size:0.65rem; color:#94a3b8; font-weight:700;">SKOR</div>
+                    <div id="arcade-score" style="font-size:1.1rem; font-weight:800; color:#38bdf8;">0</div>
+                  </div>
+                  <div style="background:rgba(2,8,19,0.85); border:1px solid rgba(234,179,8,0.35); padding:6px 12px; border-radius:4px; text-align:center;">
+                    <div style="font-size:0.65rem; color:#94a3b8; font-weight:700;">TERTINGGI</div>
+                    <div id="arcade-best" style="font-size:1.1rem; font-weight:800; color:#fde047;">0</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="position:relative; border:1px solid rgba(56,189,248,0.3); border-radius:4px; overflow:hidden; background:#020813; touch-action:none;">
+                <canvas id="arcadeCanvas" style="width:100%; height:340px; display:block;"></canvas>
+                <div id="arcade-overlay" style="position:absolute; inset:0; background:rgba(2,8,19,0.84); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center;">
+                  <i class="fa-solid fa-trophy" style="font-size:2.4rem; color:#eab308; margin-bottom:10px;"></i>
+                  <h4 id="arcade-overlay-title" style="color:#ffffff; font-size:1.15rem; font-weight:800; margin:0 0 6px;">TANGKAP PELET &amp; ELAK AMMONIA</h4>
+                  <p id="arcade-overlay-desc" style="color:#cbd5e1; font-size:0.84rem; max-width:460px; margin:0 0 16px;">
+                    🟡 <b>Pelet Emas:</b> +10 Mata &nbsp;|&nbsp; 💊 <b>Vitamin C:</b> +25 Mata &amp; Perisai 5s &nbsp;|&nbsp; ☠️ <b>Ammonia / Pemangsa:</b> -1 Nyawa
+                  </p>
+                  <button type="button" class="btn" style="flex:initial; padding:10px 26px;" onclick="startArcadeGame()">
+                    <i class="fa-solid fa-play mr-1"></i> MULA ARKED
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
     </div> <!-- end .exec-workspace -->
         <footer>&copy; 2026 Jabatan Perikanan Malaysia | AquaTrack</footer>
       </div> <!-- end .exec-main-content -->
@@ -3242,6 +3392,8 @@ window.google.script = {
       if(tabId === 'tab-speks') closeSpeksForm();
       if(tabId === 'tab-disease') renderDiseases(diseaseDB);
       if(tabId === 'tab-knowledge') switchGuide('keli');
+      if(tabId !== 'tab-game' && typeof stopAllAquaGames === 'function') stopAllAquaGames();
+      if(tabId === 'tab-game' && typeof initGameHub === 'function') initGameHub();
       
       if(tabId === 'tab-calculator') {
         if(document.getElementById('calcDensity').value === "") {
@@ -5904,8 +6056,325 @@ function backToHubMenu() {
 }
 
 function bukaPortalEspeks() {
-    // Membuka terus borang eSPeKS di tab baharu tanpa sebarang parameter
     window.open("https://aquasystech.github.io/espeks/", "_blank");
+}
+
+// =========================================================================
+// MINI GAME ENGINE: OPTION A (SIMULASI KOLAM 60S) & OPTION B (ARKED HUD)
+// =========================================================================
+let tycoonRaf = null, tycoonTimerId = null, arcadeRaf = null;
+let tycoonState = null, arcadeState = null;
+
+function initGameHub() {
+  const bestTycoon = localStorage.getItem('aqua_best_tycoon') || 0;
+  const bestArcade = localStorage.getItem('aqua_best_arcade') || 0;
+  const elBT = document.getElementById('tycoon-best');
+  const elBA = document.getElementById('arcade-best');
+  if (elBT) elBT.innerText = 'RM ' + bestTycoon;
+  if (elBA) elBA.innerText = bestArcade;
+}
+
+function stopAllAquaGames() {
+  if (tycoonRaf) { cancelAnimationFrame(tycoonRaf); tycoonRaf = null; }
+  if (tycoonTimerId) { clearInterval(tycoonTimerId); tycoonTimerId = null; }
+  if (arcadeRaf) { cancelAnimationFrame(arcadeRaf); arcadeRaf = null; }
+}
+
+function switchGameMode(mode) {
+  stopAllAquaGames();
+  const isTycoon = (mode === 'tycoon');
+  document.getElementById('game-panel-tycoon').style.display = isTycoon ? 'block' : 'none';
+  document.getElementById('game-panel-arcade').style.display = isTycoon ? 'none' : 'block';
+  document.getElementById('btn-mode-tycoon').className = isTycoon ? 'btn' : 'btn-secondary';
+  document.getElementById('btn-mode-arcade').className = isTycoon ? 'btn-secondary' : 'btn';
+  if (isTycoon) document.getElementById('tycoon-overlay').style.display = 'flex';
+  else document.getElementById('arcade-overlay').style.display = 'flex';
+}
+
+// ─── OPTION A: SIMULASI KOLAM PANTAS (60 SAAT) ───
+function startTycoonGame() {
+  stopAllAquaGames();
+  const canvas = document.getElementById('tycoonCanvas');
+  if (!canvas) return;
+  canvas.width = canvas.offsetWidth || 680;
+  canvas.height = 290;
+  const ctx = canvas.getContext('2d');
+
+  const fishList = [];
+  for (let i = 0; i < 10; i++) {
+    fishList.push({
+      x: 60 + Math.random() * (canvas.width - 120),
+      y: 70 + Math.random() * (canvas.height - 120),
+      vx: (Math.random() > 0.5 ? 1 : -1) * (1.1 + Math.random()),
+      vy: (Math.random() - 0.5) * 0.6
+    });
+  }
+
+  tycoonState = {
+    time: 60, cash: 50, oxygen: 100, ammonia: 5, weight: 60,
+    totalFeedUsed: 0, totalHarvestKg: 0,
+    pellets: [], bubbles: [], fish: fishList, running: true
+  };
+
+  document.getElementById('tycoon-overlay').style.display = 'none';
+  updateTycoonHud();
+
+  tycoonTimerId = setInterval(() => {
+    if (!tycoonState || !tycoonState.running) return;
+    tycoonState.time--;
+    tycoonState.oxygen = Math.max(0, tycoonState.oxygen - 2.4);
+    tycoonState.ammonia = Math.min(100, tycoonState.ammonia + 1.2 + (tycoonState.pellets.length * 0.8));
+
+    if (tycoonState.oxygen > 30 && tycoonState.ammonia < 70 && tycoonState.pellets.length > 0) {
+      tycoonState.weight = Math.min(650, tycoonState.weight + 22);
+    }
+
+    if (tycoonState.oxygen <= 0 || tycoonState.ammonia >= 100) {
+      endTycoonGame(tycoonState.oxygen <= 0 ? 'Ikan lemas akibat kekurangan oksigen (DO = 0%)!' : 'Air tercemar teruk akibat Ammonia mencecah 100%!');
+      return;
+    }
+    if (tycoonState.time <= 0) {
+      endTycoonGame('Masa 60 saat tamat!');
+      return;
+    }
+    updateTycoonHud();
+  }, 1000);
+
+  function loop() {
+    if (!tycoonState || !tycoonState.running) return;
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    // Latar air berubah warna mengikut tahap ammonia
+    const greenTint = Math.min(120, Math.round(tycoonState.ammonia * 1.2));
+    ctx.fillStyle = `rgb(4, ${20 + greenTint}, ${45 - Math.round(tycoonState.ammonia * 0.25)})`;
+    ctx.fillRect(0, 0, w, h);
+
+    // Buih oksigen
+    for (let i = tycoonState.bubbles.length - 1; i >= 0; i--) {
+      let b = tycoonState.bubbles[i];
+      b.y -= b.vy;
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.7)'; ctx.stroke();
+      if (b.y < 10) tycoonState.bubbles.splice(i, 1);
+    }
+
+    // Pelet makanan
+    for (let i = tycoonState.pellets.length - 1; i >= 0; i--) {
+      let p = tycoonState.pellets[i];
+      if (p.y < h - 14) p.y += 0.9;
+      p.life--;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#eab308'; ctx.fill();
+      if (p.life <= 0) tycoonState.pellets.splice(i, 1);
+    }
+
+    // Ikan berenang
+    const scale = 0.75 + (tycoonState.weight / 500) * 0.95;
+    tycoonState.fish.forEach(f => {
+      f.x += f.vx;
+      f.y += tycoonState.oxygen < 35 ? (18 - f.y) * 0.03 : f.vy;
+      if (f.x < 30 || f.x > w - 30) f.vx *= -1;
+      if (f.y < 30 || f.y > h - 25) f.vy *= -1;
+
+      ctx.save();
+      ctx.translate(f.x, f.y);
+      if (f.vx < 0) ctx.scale(-1, 1);
+      ctx.fillStyle = tycoonState.weight >= 500 ? '#eab308' : '#38bdf8';
+      ctx.beginPath(); ctx.ellipse(0, 0, 14 * scale, 7 * scale, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-12 * scale, 0); ctx.lineTo(-20 * scale, -6 * scale); ctx.lineTo(-20 * scale, 6 * scale); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    });
+
+    tycoonRaf = requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+function tycoonFeed() {
+  if (!tycoonState || !tycoonState.running || tycoonState.cash < 10) return;
+  tycoonState.cash -= 10;
+  tycoonState.totalFeedUsed += 1.2;
+  for (let i = 0; i < 6; i++) {
+    tycoonState.pellets.push({ x: 80 + Math.random() * 480, y: 15, life: 260 });
+  }
+  updateTycoonHud();
+}
+
+function tycoonAerate() {
+  if (!tycoonState || !tycoonState.running) return;
+  tycoonState.oxygen = Math.min(100, tycoonState.oxygen + 24);
+  for (let i = 0; i < 14; i++) {
+    tycoonState.bubbles.push({ x: 60 + Math.random() * 520, y: 270, vy: 1.8 + Math.random() * 1.5, r: 2 + Math.random() * 3 });
+  }
+  updateTycoonHud();
+}
+
+function tycoonSiphon() {
+  if (!tycoonState || !tycoonState.running || tycoonState.cash < 15) return;
+  tycoonState.cash -= 15;
+  tycoonState.ammonia = Math.max(0, tycoonState.ammonia - 35);
+  tycoonState.pellets.splice(0, Math.ceil(tycoonState.pellets.length / 2));
+  updateTycoonHud();
+}
+
+function tycoonHarvest() {
+  if (!tycoonState || !tycoonState.running) return;
+  if (tycoonState.weight < 300) {
+    return Swal.fire({ toast: true, position: 'top-end', icon: 'warning', title: 'Ikan masih kecil (<300g)! Teruskan beri pelet.', showConfirmButton: false, timer: 1600 });
+  }
+  const kg = (tycoonState.weight * 10) / 1000;
+  const revenue = Math.round(kg * 12);
+  tycoonState.cash += revenue;
+  tycoonState.totalHarvestKg += kg;
+  tycoonState.weight = 60; // Restock benih baharu
+  updateTycoonHud();
+  Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: `Tuai ${kg.toFixed(1)}kg (+RM ${revenue})!`, showConfirmButton: false, timer: 1500 });
+}
+
+function updateTycoonHud() {
+  if (!tycoonState) return;
+  document.getElementById('tycoon-timer').innerText = tycoonState.time + 's';
+  document.getElementById('tycoon-cash').innerText = 'RM ' + tycoonState.cash;
+  document.getElementById('tycoon-do-txt').innerText = Math.round(tycoonState.oxygen) + '%';
+  document.getElementById('tycoon-do-bar').style.width = tycoonState.oxygen + '%';
+  document.getElementById('tycoon-do-bar').style.background = tycoonState.oxygen < 35 ? '#ef4444' : '#38bdf8';
+
+  document.getElementById('tycoon-nh3-txt').innerText = Math.round(tycoonState.ammonia) + '%';
+  document.getElementById('tycoon-nh3-bar').style.width = tycoonState.ammonia + '%';
+  document.getElementById('tycoon-nh3-bar').style.background = tycoonState.ammonia > 65 ? '#ef4444' : (tycoonState.ammonia > 35 ? '#eab308' : '#10b981');
+
+  const pctWt = Math.min(100, Math.round((tycoonState.weight / 500) * 100));
+  document.getElementById('tycoon-wt-txt').innerText = `${Math.round(tycoonState.weight)}g / 500g`;
+  document.getElementById('tycoon-wt-bar').style.width = pctWt + '%';
+}
+
+function endTycoonGame(reason) {
+  if (tycoonState) tycoonState.running = false;
+  stopAllAquaGames();
+  const finalCash = tycoonState ? tycoonState.cash : 0;
+  const fcr = (tycoonState && tycoonState.totalHarvestKg > 0) ? (tycoonState.totalFeedUsed / tycoonState.totalHarvestKg).toFixed(2) : 'N/A';
+  const prevBest = parseInt(localStorage.getItem('aqua_best_tycoon') || '0', 10);
+  if (finalCash > prevBest) localStorage.setItem('aqua_best_tycoon', String(finalCash));
+  initGameHub();
+
+  document.getElementById('tycoon-overlay-title').innerText = 'SIMULASI TAMAT';
+  document.getElementById('tycoon-overlay-desc').innerHTML = `${reason}<br><br>Keuntungan Akhir: <b style="color:#34d399; font-size:1.1rem;">RM ${finalCash}</b> &nbsp;|&nbsp; Purata FCR: <b style="color:#eab308;">${fcr}</b>`;
+  document.getElementById('tycoon-overlay').style.display = 'flex';
+}
+
+// ─── OPTION B: ARKED TANGKAP & ELAK (TILAPIA DASH) ───
+function startArcadeGame() {
+  stopAllAquaGames();
+  const canvas = document.getElementById('arcadeCanvas');
+  if (!canvas) return;
+  canvas.width = canvas.offsetWidth || 680;
+  canvas.height = 340;
+  const ctx = canvas.getContext('2d');
+
+  arcadeState = {
+    playerX: canvas.width / 2, playerY: canvas.height - 42,
+    score: 0, lives: 3, shield: 0, speedMult: 1,
+    items: [], frame: 0, running: true
+  };
+
+  document.getElementById('arcade-overlay').style.display = 'none';
+  updateArcadeHud();
+
+  const moveHandler = (clientX) => {
+    if (!arcadeState || !arcadeState.running) return;
+    const rect = canvas.getBoundingClientRect();
+    const relX = ((clientX - rect.left) / rect.width) * canvas.width;
+    arcadeState.playerX = Math.max(28, Math.min(canvas.width - 28, relX));
+  };
+
+  canvas.onmousemove = (e) => moveHandler(e.clientX);
+  canvas.ontouchmove = (e) => { e.preventDefault(); if (e.touches[0]) moveHandler(e.touches[0].clientX); };
+  window.onkeydown = (e) => {
+    if (!arcadeState || !arcadeState.running) return;
+    if (e.key === 'ArrowLeft') arcadeState.playerX = Math.max(28, arcadeState.playerX - 28);
+    if (e.key === 'ArrowRight') arcadeState.playerX = Math.min(canvas.width - 28, arcadeState.playerX + 28);
+  };
+
+  function loop() {
+    if (!arcadeState || !arcadeState.running) return;
+    const w = canvas.width, h = canvas.height;
+    arcadeState.frame++;
+    if (arcadeState.shield > 0) arcadeState.shield--;
+    arcadeState.speedMult = 1 + Math.floor(arcadeState.score / 100) * 0.18;
+
+    // Jana objek jatuh secara rawak
+    if (arcadeState.frame % Math.max(20, Math.round(38 / arcadeState.speedMult)) === 0) {
+      const rnd = Math.random();
+      const type = rnd < 0.55 ? 'pellet' : (rnd < 0.68 ? 'vitc' : 'hazard');
+      arcadeState.items.push({
+        x: 24 + Math.random() * (w - 48), y: -15,
+        vy: (2.6 + Math.random() * 1.6) * arcadeState.speedMult,
+        type
+      });
+    }
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#040d1a';
+    ctx.fillRect(0, 0, w, h);
+
+    // Lukis pemain (Ikan Tilapia Emas/Biru)
+    ctx.save();
+    ctx.translate(arcadeState.playerX, arcadeState.playerY);
+    if (arcadeState.shield > 0) {
+      ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI * 2);
+      ctx.strokeStyle = '#2dd4bf'; ctx.lineWidth = 2.5; ctx.stroke();
+    }
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath(); ctx.ellipse(0, 0, 22, 12, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#eab308';
+    ctx.beginPath(); ctx.moveTo(-20, 0); ctx.lineTo(-32, -10); ctx.lineTo(-32, 10); ctx.closePath(); ctx.fill();
+    ctx.restore();
+
+    // Kemaskini objek jatuh
+    for (let i = arcadeState.items.length - 1; i >= 0; i--) {
+      let it = arcadeState.items[i];
+      it.y += it.vy;
+
+      ctx.font = '20px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(it.type === 'pellet' ? '🟡' : (it.type === 'vitc' ? '💊' : '☠️'), it.x, it.y);
+
+      const hit = Math.hypot(it.x - arcadeState.playerX, it.y - arcadeState.playerY) < 28;
+      if (hit) {
+        if (it.type === 'pellet') arcadeState.score += 10;
+        else if (it.type === 'vitc') { arcadeState.score += 25; arcadeState.shield = 300; }
+        else if (it.type === 'hazard' && arcadeState.shield <= 0) arcadeState.lives--;
+        arcadeState.items.splice(i, 1);
+        updateArcadeHud();
+        if (arcadeState.lives <= 0) { endArcadeGame(); return; }
+      } else if (it.y > h + 20) {
+        arcadeState.items.splice(i, 1);
+      }
+    }
+
+    arcadeRaf = requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+function updateArcadeHud() {
+  if (!arcadeState) return;
+  document.getElementById('arcade-score').innerText = arcadeState.score;
+  document.getElementById('arcade-lives').innerText = '❤️'.repeat(Math.max(0, arcadeState.lives)) || '💀';
+}
+
+function endArcadeGame() {
+  if (arcadeState) arcadeState.running = false;
+  stopAllAquaGames();
+  const finalScore = arcadeState ? arcadeState.score : 0;
+  const prevBest = parseInt(localStorage.getItem('aqua_best_arcade') || '0', 10);
+  if (finalScore > prevBest) localStorage.setItem('aqua_best_arcade', String(finalScore));
+  initGameHub();
+
+  document.getElementById('arcade-overlay-title').innerText = 'PERMAINAN TAMAT';
+  document.getElementById('arcade-overlay-desc').innerHTML = `Skor Akhir Anda: <b style="color:#38bdf8; font-size:1.2rem;">${finalScore} Mata</b><br>Rekod Tertinggi: <b style="color:#eab308;">${Math.max(finalScore, prevBest)} Mata</b>`;
+  document.getElementById('arcade-overlay').style.display = 'flex';
 }
   </script>
 
