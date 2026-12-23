@@ -343,6 +343,81 @@
 
     footer { position: relative; z-index: 2; text-align: center; padding: 1rem; color: #64748b; font-size: 0.76rem; border-top: 1px solid rgba(56, 189, 248, 0.14); background: rgba(2, 8, 19, 0.8); }
 
+    /* === LIGHT MODE OVERRIDE (MOD CERAH BILA .dark TIADA) === */
+    html:not(.dark) body {
+      background: #f1f5f9 !important;
+      color: #0f172a !important;
+    }
+    html:not(.dark) .exec-page-header {
+      background: linear-gradient(90deg, #040d1a 0%, #07162b 100%) !important;
+      color: #ffffff !important;
+    }
+    html:not(.dark) .card,
+    html:not(.dark) .weather-compact-card,
+    html:not(.dark) .info-menu-card,
+    html:not(.dark) .disease-card,
+    html:not(.dark) .form-btn-item {
+      background: rgba(255, 255, 255, 0.94) !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+    }
+    html:not(.dark) .card h2,
+    html:not(.dark) .card h3,
+    html:not(.dark) .stat-value,
+    html:not(.dark) .record-species,
+    html:not(.dark) .info-title,
+    html:not(.dark) .disease-title,
+    html:not(.dark) .weather-compact-title {
+      color: #07162b !important;
+    }
+    html:not(.dark) #ai-tip-text { color: #334155 !important; }
+    html:not(.dark) .stat {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05) !important;
+    }
+    html:not(.dark) .section-title,
+    html:not(.dark) .disease-header {
+      background: #e2e8f0 !important;
+      color: #07162b !important;
+    }
+    html:not(.dark) label { color: #334155 !important; }
+    html:not(.dark) input,
+    html:not(.dark) select,
+    html:not(.dark) textarea {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html:not(.dark) select option { background: #ffffff; color: #0f172a; }
+    html:not(.dark) .table-container {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+    }
+    html:not(.dark) .cross-table td,
+    html:not(.dark) .supplier-table td,
+    html:not(.dark) #alarmList td {
+      background: #ffffff !important;
+      color: #1e293b !important;
+      border-color: #e2e8f0 !important;
+    }
+    html:not(.dark) .record-item,
+    html:not(.dark) .article-section,
+    html:not(.dark) .finance-result-box,
+    html:not(.dark) .chart-scroll-wrapper {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      color: #1e293b !important;
+    }
+    html:not(.dark) .finance-row { color: #1e293b !important; border-bottom-color: #e2e8f0 !important; }
+    html:not(.dark) .info-text ul { color: #334155 !important; }
+    html:not(.dark) footer {
+      background: #ffffff !important;
+      border-top-color: #cbd5e1 !important;
+      color: #64748b !important;
+    }
+
     /* === MOBILE DRAWER === */
     .exec-mobile-backdrop { display: none; position: fixed; inset: 0; background: rgba(2, 6, 15, 0.75); z-index: 1025; }
     .exec-mobile-backdrop.show { display: block; }
@@ -2516,17 +2591,31 @@ window.google.script = {
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.theme = isDark ? 'dark' : 'light';
       updateThemeIcon(isDark);
+
+      if (typeof Chart !== 'undefined') {
+        Chart.defaults.color = isDark ? '#cbd5e1' : '#334155';
+        Chart.defaults.borderColor = isDark ? 'rgba(56, 189, 248, 0.14)' : '#e2e8f0';
+        Object.values(charts).forEach(ch => {
+          if (ch && typeof ch.update === 'function') ch.update();
+        });
+      }
     }
     function updateThemeIcon(isDark) {
       const icon = document.getElementById('theme-icon');
-      if (icon) icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
-      if (icon) icon.style.color = isDark ? '#fbbf24' : '#c7d2fe';
+      if (icon) {
+        icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+        icon.style.color = isDark ? '#eab308' : '#38bdf8';
+      }
     }
-    // Init theme on load
+    // Init theme on load (lalai mod gelap jika belum ditetapkan)
     (function() {
-      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      const isDark = localStorage.theme ? (localStorage.theme === 'dark') : true;
+      if (isDark) {
         document.documentElement.classList.add('dark');
         updateThemeIcon(true);
+      } else {
+        document.documentElement.classList.remove('dark');
+        updateThemeIcon(false);
       }
     })();
 
