@@ -166,7 +166,7 @@
 
     /* === WORKSPACE & TELEMETRY GLASS PANELS (NON-CLICHE HUD STYLE) === */
     .exec-main-content { flex: 1; margin-left: var(--sidebar-width); display: flex; flex-direction: column; min-width: 0; background: transparent; transition: margin-left 0.22s ease; }
-    .exec-mobile-bar { display: none; background: rgba(2, 8, 19, 0.95); color: #ffffff; padding: 10px 14px; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1020; border-bottom: 2px solid var(--accent-gold); }
+    .exec-mobile-bar { display: none; background: rgba(2, 8, 19, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #ffffff; padding: 10px 14px; align-items: center; justify-content: space-between; position: fixed; top: 0; left: 0; right: 0; width: 100%; height: 48px; box-sizing: border-box; z-index: 1024; border-bottom: 2px solid var(--accent-gold); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); }
     .exec-workspace { position: relative; z-index: 2; padding: 18px 22px 40px; max-width: 1380px; width: 100%; margin: 0 auto; box-sizing: border-box; }
 
     body.sidebar-collapsed .exec-sidebar { width: var(--sidebar-collapsed-width); }
@@ -429,7 +429,7 @@
       .exec-main-content, body.sidebar-collapsed .exec-main-content { margin-left: 0 !important; padding-bottom: 16px; }
       .exec-mobile-bar { display: flex; }
       .btn-collapse-sidebar { display: none !important; }
-      .exec-workspace { padding: 12px 12px 24px; }
+      .exec-workspace { padding: 60px 12px 24px; }
     }
     @media (max-width: 768px) {
       .stats-row { grid-template-columns: 1fr; gap: 10px; }
