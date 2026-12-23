@@ -4024,7 +4024,14 @@ window.google.script = {
                 scales: {
                     y: { 
                         beginAtZero: true,
-                        title: { display: true, text: yAxisLabel }
+                        title: { display: true, text: yAxisLabel },
+                        ticks: {
+                            callback: function(value) {
+                                if (value >= 1000000) return (value / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+                                if (value >= 1000) return (value / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+                                return value;
+                            }
+                        }
                     }
                 }
             }
@@ -5416,10 +5423,16 @@ function renderComparisonChart(canvasId, prodData, feedData) {
                     type: 'linear',
                     display: true,
                     position: 'left',
-                    title: { display: true, text: 'Berat (KG)', color: '#1f2937', font: {weight:'bold'} },
-                    grid: { color: '#f1f5f9' },
+                    title: { display: true, text: 'Berat (KG)', font: {weight:'bold'} },
                     beginAtZero: true,
-                    grace: '25%'
+                    grace: '25%',
+                    ticks: {
+                        callback: function(value) {
+                            if (value >= 1000000) return (value / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+                            if (value >= 1000) return (value / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+                            return value;
+                        }
+                    }
                 }
             }
         },
